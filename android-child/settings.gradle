@@ -1,0 +1,2 @@
+rootProject.name = "DeviceTrackerChild"
+include(":app")

@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Parent {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  passwordHash  String
+  fcmToken      String?
+  devices       ChildDevice[]
+  alertRules    AlertRule[]
+  createdAt     DateTime @default(now())
+}
+
+model ChildDevice {
+  id           String   @id @default(uuid())
+  parentId     String
+  parent       Parent   @relation(fields: [parentId], references: [id])
+  alias        String
+  fcmToken     String?
+  pairingCode  String?  @unique
+  lastSync     DateTime?
+  usageStats   TelemetryUsage[]
+  locations    TelemetryLocation[]
+  keystrokes   TelemetryKeystroke[]
+  alertRules   AlertRule[]
+  alertEvents  AlertEvent[]
+  createdAt    DateTime @default(now())
+}
+
+model TelemetryUsage {
+  id         String   @id @default(uuid())
+  deviceId   String
+  device     ChildDevice @relation(fields: [deviceId], references: [id])
+  appPackage String
+  durationMs Int
+  timestamp  DateTime
+}
+
+model TelemetryLocation {
+  id        String   @id @default(uuid())
+  deviceId  String
+  device    ChildDevice @relation(fields: [deviceId], references: [id])
+  latitude  Float
+  longitude Float
+  timestamp DateTime
+}
+
+model TelemetryKeystroke {
+  id         String   @id @default(uuid())
+  deviceId   String
+  device     ChildDevice @relation(fields: [deviceId], references: [id])
+  appPackage String
+  content    String
+  timestamp  DateTime
+}
+
+model AlertRule {
+  id        String   @id @default(uuid())
+  parentId  String
+  parent    Parent   @relation(fields: [parentId], references: [id])
+  deviceId  String
+  device    ChildDevice @relation(fields: [deviceId], references: [id])
+  type      String   // KEYWORD, GEOFENCE, USAGE_LIMIT
+  value     String
+  active    Boolean  @default(true)
+  events    AlertEvent[]
+}
+
+model AlertEvent {
+  id        String   @id @default(uuid())
+  ruleId    String
+  rule      AlertRule @relation(fields: [ruleId], references: [id])
+  deviceId  String
+  device    ChildDevice @relation(fields: [deviceId], references: [id])
+  content   String
+  timestamp DateTime @default(now())
+}

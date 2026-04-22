@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Child Device Setup"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <EditText
+        android:id="@+id/etDeviceAlias"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:hint="Enter Device Alias (e.g. Child-Phone-01)" />
+
+    <EditText
+        android:id="@+id/etPairingCode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Enter Pairing Code from Parent App"
+        android:textAllCaps="true" />
+
+    <Button
+        android:id="@+id/btnPairDevice"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Pair &amp; Save Alias" />
+
+    <Button
+        android:id="@+id/btnWhitelistBattery"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Whitelist Battery Optimization" />
+
+    <Button
+        android:id="@+id/btnHideIcon"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Hide App Icon &amp; Start Service"
+        android:backgroundTint="#FF0000"
+        android:textColor="#FFFFFF" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Note: Once hidden, the app icon will disappear. To reopen, dial *#007# in the phone app."
+        android:textSize="12sp" />
+
+</LinearLayout>
